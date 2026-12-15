@@ -1,11 +1,13 @@
-%Day 7
+% Day 7
 clearvars
 close all
 clc
 
 M = readlines('input_day7.txt');
 M(end) = [];
-summa = 0;
+
+summa1 = 0;
+summa2 = 0;
 
 for k = 1:length(M)
     tosi = 0;
@@ -13,111 +15,62 @@ for k = 1:length(M)
 
     luku = str2double(splitti(1));
     sarja = str2num(splitti(2));
-    A = [1 2];
+    numero = sarja(1);
+    depth = 2;
 
-    if mod(length(sarja),2)==0
-        A = repmat(A,[1 length(sarja)]);
-    else
-        A = repmat(A,[1 length(sarja)-1]);
+    repaired1 = false;
+    repaired1 = bridge_repair_silver(luku,numero,sarja,depth,repaired1);
+    if repaired1 == true
+        summa1 = summa1 + luku;
     end
-    T = nchoosek(A,length(sarja)-1);
-    for i = 1:size(T,1)
-        numero = sarja(1);
-        for j = 1:size(T,2)
-            if T(i,j)==1
-                sarja(j+1);
-                numero = numero+sarja(j+1);
-            elseif numero > luku
-                break
-            else
-                numero = numero*sarja(j+1);
-            end
-        end
-        if luku == numero
-            tosi = 1;
-            break
-        end
-    end
-    if tosi == 1
-        summa = summa + luku;
+
+    repaired2 = false;
+    repaired2 = bridge_repair_gold(luku,numero,sarja,depth,repaired2);
+    if repaired2 == true
+        summa2 = summa2 + luku;
     end
 end
+fprintf('Answer for silver: %d\n',summa1)
+fprintf('Answer for gold: %d\n',summa2)
 
-fprintf('%d\n',summa)
-%%
-clearvars
-close all
-clc
+function repaired = bridge_repair_silver(luku,numero,sarja,depth,repaired)
+if numero > luku
+    return
+end
 
-tic
-M = readlines('input_day7.txt');
-M(end) = [];
-summa = 0;
-
-for k = 1:length(M)
-    tosi = 0;
-    splitti = split(M(k),':');
-
-    luku = str2double(splitti(1));
-    sarja = str2num(splitti(2));
-    A = [1 2];
-
-
-    if mod(length(sarja),2)==0
-        A = repmat(A,[1 length(sarja)]);
-    else
-        A = repmat(A,[1 length(sarja)-1]);
+for i = 1:2
+    if i == 1
+        new_n = numero + sarja(depth);
+    elseif i == 2
+        new_n = numero * sarja(depth);
     end
-    T = nchoosek(A,length(sarja)-1);
-    for i = 1:size(T,1)
-        numero = sarja(1);
-        for j = 1:size(T,2)
-            if T(i,j)==1
-                sarja(j+1);
-                numero = numero+sarja(j+1);
-            elseif numero > luku
-                break
-            else
-                numero = numero*sarja(j+1);
-            end
-        end
-        if luku == numero
-            tosi = 1;
-            break
-        end
-        % for j = 1:size(T,2)
-            % A = zeros([size(T,2) 1]);
-            % B = 2*ones([j 1]);
-            % A(1:length(B)) = B;
-            % P = unique(perms(A),'rows');
-            % for k = 1:size(P,1)
-            %     V = T(i,:) + P(k,:);
-            %     numero = sarja(1);
-            %     for r = 1:length(V)
-            %         if numero > luku
-            %             break
-            %         elseif V(r) == 1
-            %            numero = numero + sarja(r+1);
-            %         elseif V(r) == 2
-            %             numero = numero * sarja(r+1);
-            %         else  
-            %             numero = strcat(num2str(numero),num2str(sarja(r+1)));
-            %             numero = str2double(numero);
-            %         end
-            %     end
-            %     if luku == numero
-            %         tosi = 1;
-            %         break
-            %     end
-            % end
-            % if tosi == 1
-                % break
-            % end
-        % end
-    end
-    if tosi == 1
-        summa = summa+luku;
+
+    if depth == length(sarja) && luku == new_n
+        repaired = true;
+    elseif depth < length(sarja)
+        repaired = bridge_repair_silver(luku,new_n,sarja,depth+1,repaired);
     end
 end
-fprintf('%d\n',summa)
-toc
+end
+
+function repaired = bridge_repair_gold(luku,numero,sarja,depth,repaired)
+if numero > luku
+    return
+end
+
+for i = 1:3
+    if i == 1
+        new_n = numero + sarja(depth);
+    elseif i == 2
+        new_n = numero * sarja(depth);
+    elseif i == 3
+        new_n = str2double(strcat(num2str(numero),num2str(sarja(depth))));
+    end
+
+    if depth == length(sarja) && luku == new_n
+        repaired = true;
+    elseif depth < length(sarja)
+        repaired = bridge_repair_gold(luku,new_n,sarja,depth+1,repaired);
+    end
+end
+end
