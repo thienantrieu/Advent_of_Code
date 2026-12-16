@@ -1,0 +1,18 @@
+clearvars
+close all
+clc
+
+A = load("input_day1.txt");
+
+values = unique(A);
+
+counts = zeros(1,numel(values));
+for i = 1:numel(values)
+    counts(i) = sum(A == values(i));
+end
+
+[~,max_idx] = maxk(counts,3);
+[~,min_idx] = mink(counts,3);
+
+fprintf('Answer for silver: %d \n',prod(values(max_idx)))
+fprintf('Answer for gold: %d \n',prod(values(min_idx)))
