@@ -64,9 +64,6 @@ way to sharpen algorithmic problem-solving within a language I already know well
   the grid to help debug the logic and make the solution easier to understand. 
   Also used a `tic`/`toc` timeout as a practical way to detect infinite loops, 
   instead of implementing full cycle detection.
-- **[Day 7](2024/day7.m)**: Used `nchoosek` to generate every possible 
-  combination of operators (+ and ×) between numbers, rather than solving 
-  it recursively.
 - **[Day 9](2024/day9.m)**: Simulated disk defragmentation by representing 
   free space with sentinel values (`inf`/`NaN`) in cell arrays, then 
   compacting blocks from the end of the disk into the gaps.
