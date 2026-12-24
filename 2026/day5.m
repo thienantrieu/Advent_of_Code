@@ -76,40 +76,6 @@ for i = v
 end
 end
 
-function numbers = press_microwave(numbers,C,functions)
-for i = 1:size(C,1)
-    n = 0;
-    for j = 1:size(C,2)
-        if C(i,j) == 1
-            new_n = functions{C(i,j)}(n,1,9);
-        elseif C(i,j) == 2
-            new_n = functions{C(i,j)}(n,7);
-        elseif C(i,j) == 3
-            new_n = functions{C(i,j)}(n,9);
-        elseif C(i,j) == 4
-            new_n = functions{C(i,j)}(n,5);
-        elseif C(i,j) == 6
-            new_n = functions{C(i,j)}(n,9);
-        elseif C(i,j) == 8
-            new_n = functions{C(i,j)}(n,3);
-        elseif C(i,j) == 9
-            new_n = functions{C(i,j)}(n,0,4);
-        else
-            new_n = functions{C(i,j)}(n);
-        end
-        if length(num2str(new_n))>4
-            numbers(end+1) = n;
-            continue
-        else
-            n = new_n;
-        end
-    end
-    if length(num2str(n))<5
-        numbers(end+1) = n;
-    end
-end
-end
-
 function n = octal(n)
 n = str2double(dec2base(n, 8));
 end
