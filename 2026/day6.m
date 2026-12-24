@@ -5,15 +5,6 @@ clc
 strs = readlines("input_day6.txt");
 strs = strs(1:end-1);
 
-% strs = ["7-8"
-%     "6-9,8"
-%     "1-4,6"
-%     "5-7,6,2"
-%     "9-2,4"
-%     "3-1"
-%     "8-3"
-%     ]
-
 numbers = [];
 for i = 1:length(strs)
     line = strs(i);
