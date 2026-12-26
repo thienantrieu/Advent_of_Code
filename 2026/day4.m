@@ -2,8 +2,6 @@ clearvars
 close all
 clc
 
-tic
-
 input = readlines("input_day4.txt");
 input = input(1:end-1);
 
@@ -64,7 +62,6 @@ end
 fprintf('Answer for silver: %d\n',silver_answer)
 fprintf('Answer for gold: %d\n',gold_answer)
 
-toc
 function [new_print,input,sum_silver] = bfs_barcode(print_barcode,input, depth,max_depth,sum_silver)
 for j = 1:6
     switch j
