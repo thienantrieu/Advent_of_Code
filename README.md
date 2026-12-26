@@ -27,7 +27,7 @@ way to sharpen algorithmic problem-solving within a language I already know well
 |------|-------|
 | 2024 | 26/50  |
 | 2025 | 19/24  |
-| 2026 | 14/24  |
+| 2026 | 16/24  |
 
 ## What I've learned
 
